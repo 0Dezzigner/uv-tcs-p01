@@ -1,17 +1,18 @@
-# Venta en Memoria - P02
+# Ramas y conflictos - P03
 
-Implementación de las entidades `Venta` y `DetalleVenta`, utilizando el Objeto de Valor `Monto`. El modelo protege sus invariantes lanzando `VentaException` y cuenta con validación de calidad mediante SonarQube.
+Resolución de un conflicto de integración controlado utilizando Git. Se documenta la trazabilidad mediante la fusión de ramas y la validación de calidad.
 
 ## Herramientas y Versiones
 * **Java:** 11 (OpenJDK)
 * **Gestor de dependencias:** Maven 
 * **Pruebas Unitarias:** JUnit 5.9.2
+* **Cobertura de Código:** JaCoCo 0.8.15
 * **Análisis estático:** SonarQube (Docker LTS Community)
 * **Control de versiones:** Git 2.55.0
 
-## Como probar Venta en Memoria - P02
+## Guía Breve de Reproducción (P03)
 
-Para clonar y probar este proyecto, ejecuta los siguientes comandos:
+Para clonar el proyecto y comprobar la resolución del conflicto, ejecuta los siguientes comandos:
 
 1. **Clonar el repositorio y entrar al directorio:**
    ```bash
@@ -19,21 +20,21 @@ Para clonar y probar este proyecto, ejecuta los siguientes comandos:
    cd uv-tcs-p01
 
 
-2. **Cambiar a la rama Practica 2:**
+2. **Cambiar a la rama Practica 3:**
    ```bash
-   git checkout uv-tcs-p02
+   git checkout uv-tcs-p03
 
 
 3.  **Ejecutar las pruebas unitarias:**
     ```bash
      mvn clean test 
 
-4. **Ejecutar analisis con SonatQube:**
-   (Nota: Si no cuentas con un servidor SonarQube local, puedes levantar una instancia rápida mediante Docker con el siguiente comando:
+4. **Ejecutar análisis con SonarQube y reporte de JaCoCo:**
+   Nota: Si no cuentas con un servidor SonarQube local, puedes levantar una instancia rápida mediante Docker con:
    ```bash
-   docker run -d --name sonarqube -p 9000:9000 sonarqube:lts-community
+    docker run -d --name sonarqube -p 9000:9000 sonarqube:lts-community
    
-   mvn clean verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.host.url=http://localhost:9000 -Dsonar.login=admin -Dsonar.password=TU_CONTRASEÑA
+   mvn clean org.jacoco:jacoco-maven-plugin:prepare-agent verify org.jacoco:jacoco-maven-plugin:report org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.host.url=http://localhost:9000 -Dsonar.login=admin -Dsonar.password=TU_CONTRASEÑA
    
 
 6. **Salida esperada:**
@@ -41,4 +42,3 @@ Para clonar y probar este proyecto, ejecuta los siguientes comandos:
    [INFO] ANALYSIS SUCCESSFUL, you can find the results at: http://localhost:9000/dashboard?id=com.uv%3Aventas-prototipo
    [INFO] ------------------------------------------------------------------------
    [INFO] BUILD SUCCESS
-   [INFO] ------------------------------------------------------------------------
