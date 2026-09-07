@@ -7,7 +7,7 @@ public final class Monto {
 
     public Monto(double valor) {
         if (valor < 0) {
-            throw new VentaException("Error: El monto no puede ser nemor a cero");
+            throw new VentaException("Error: Monto invalido por ser menor a cero");
         }
         this.valor = valor;
     }

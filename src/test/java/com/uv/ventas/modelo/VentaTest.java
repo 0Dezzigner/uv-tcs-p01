@@ -37,7 +37,7 @@ public class VentaTest {
             new Monto(-50.0);
             fail("Se lanzara VentaException por monto negativo");
         } catch (VentaException ex) {
-            assertEquals("El monto no puede ser negativo", ex.getMessage());
+            assertEquals("Error: Monto invalido por ser menor a cero", ex.getMessage());
         }
     }
 }
